@@ -10,6 +10,7 @@ import {
   Cartesian3,
   Math as CesiumMath,
 } from "./cesium.js";
+import { createKeylessTerrainProvider } from "./terrain.js";
 
 export function getConfig() {
   return {
@@ -24,19 +25,25 @@ export async function createStudioViewer(containerId, options = {}) {
   if (useIon) Ion.defaultAccessToken = cfg.ionToken;
   else Ion.defaultAccessToken = undefined;
 
-  // Terrain: Ion world terrain when token exists, else ellipsoid (always works).
+  // Terrain: Ion world terrain when token exists, else FREE no-key Terrarium terrain.
   let terrainProvider;
-  let terrainName = "Ellipsoid (no Ion token)";
+  let terrainName = "AWS Terrarium Terrain (free, no key)";
   if (useIon) {
     try {
       terrainProvider = await createWorldTerrainAsync();
       terrainName = "Cesium World Terrain (Ion)";
     } catch (e) {
-      console.warn("World Terrain unavailable, falling back to ellipsoid:", e);
-      terrainProvider = new EllipsoidTerrainProvider();
+      console.warn("World Terrain unavailable, falling back to Terrarium:", e);
+      terrainProvider = createKeylessTerrainProvider();
     }
   } else {
-    terrainProvider = new EllipsoidTerrainProvider();
+    try {
+      terrainProvider = createKeylessTerrainProvider();
+    } catch (e) {
+      console.warn("Terrarium terrain unavailable, falling back to ellipsoid:", e);
+      terrainProvider = new EllipsoidTerrainProvider();
+      terrainName = "Ellipsoid (fallback)";
+    }
   }
 
   const viewer = new Viewer(containerId, {

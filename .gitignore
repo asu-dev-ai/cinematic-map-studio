@@ -13,3 +13,5 @@ test-results/
 # local secrets
 github api key.txt
 fish api.txt
+output/audio/
+output/*.mp3

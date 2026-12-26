@@ -8,6 +8,7 @@ import {
   HeightReference,
   NearFarScalar,
   PolylineGlowMaterialProperty,
+  GeoJsonDataSource,
 } from "./cesium.js";
 
 export function clearOverlays(viewer) {
@@ -100,6 +101,44 @@ export function addHighlightCircle(viewer, highlight) {
 
 export function addCountryLabel(viewer, { text, lon, lat }) {
   return addLabel(viewer, { text, lon, lat, scale: 1.1, color: "#F3EBDD" });
+}
+
+let _bordersDs = null;
+let _bordersLoading = null;
+export async function ensureCountryBorders(viewer, { show = true } = {}) {
+  if (!_bordersLoading) {
+    _bordersLoading = GeoJsonDataSource.load("/assets/countries-110m.geojson", {
+      stroke: Color.fromCssColorString("#D8C7A0").withAlpha(0.65),
+      fill: Color.TRANSPARENT,
+      strokeWidth: 1.2,
+      clampToGround: true,
+    }).then((ds) => {
+      _bordersDs = ds;
+      viewer.dataSources.add(ds);
+      // Style entities for subtle documentary look
+      const entities = ds.entities.values;
+      for (const e of entities) {
+        if (e.polyline) {
+          e.polyline.material = Color.fromCssColorString("#D8C7A0").withAlpha(0.55);
+          e.polyline.width = 1.2;
+          e.polyline.clampToGround = true;
+        }
+        if (e.polygon) {
+          e.polygon.fill = false;
+          e.polygon.outline = true;
+          e.polygon.outlineColor = Color.fromCssColorString("#D8C7A0").withAlpha(0.55);
+          e.polygon.outlineWidth = 1.2;
+        }
+      }
+      return ds;
+    }).catch((e) => {
+      console.warn("Country borders failed to load:", e);
+      return null;
+    });
+  }
+  const ds = await _bordersLoading;
+  if (ds) ds.show = !!show;
+  return ds;
 }
 
 export function applySceneOverlays(viewer, scene) {
