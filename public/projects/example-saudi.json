@@ -1,0 +1,187 @@
+{
+  "id": "example-saudi-alula",
+  "title": "AlUla: Crossroads of Civilizations",
+  "topic": "AlUla, Saudi Arabia - an ancient desert crossroads",
+  "mode": "cinematic-satellite-journey",
+  "aspect": "9:16",
+  "durationSec": 36,
+  "fps": 30,
+  "resolution": { "width": 1080, "height": 1920 },
+  "render": {
+    "format": "mp4",
+    "codec": "h264",
+    "crf": 18,
+    "preset": "slow"
+  },
+  "dataSources": {
+    "imagery": "esri-world-imagery",
+    "terrain": "ellipsoid",
+    "google3dTiles": false,
+    "cesiumIonTokenEnv": "VITE_CESIUM_ION_TOKEN",
+    "googleApiKeyEnv": "VITE_GOOGLE_MAPS_API_KEY"
+  },
+  "audio": {
+    "music": null,
+    "voiceover": null,
+    "notes": "Attach licensed narration/music files here. Timeline cues are authored per scene."
+  },
+  "scenes": [
+    {
+      "id": "opening-globe",
+      "name": "Opening - Earth from space",
+      "durationSec": 5,
+      "location": { "name": "Earth", "lon": 45.0, "lat": 20.0, "height": 20000000 },
+      "camera": {
+        "type": "orbit",
+        "start": { "lon": 10.0, "lat": 15.0, "height": 22000000, "heading": 0, "pitch": -90, "roll": 0 },
+        "end":   { "lon": 45.0, "lat": 25.0, "height": 18000000, "heading": 20, "pitch": -90, "roll": 0 }
+      },
+      "overlays": {
+        "title": "ALULA",
+        "subtitle": "Crossroads of Civilizations",
+        "labels": [],
+        "markers": [],
+        "route": null
+      },
+      "transition": "cut",
+      "voiceoverCue": "From above, the Arabian Peninsula reveals a landscape shaped by time.",
+      "sfxCue": "low_whoosh",
+      "musicCue": "intro_drone"
+    },
+    {
+      "id": "approach-arabia",
+      "name": "Approach - Arabian Peninsula",
+      "durationSec": 6,
+      "location": { "name": "Arabian Peninsula", "lon": 45.0, "lat": 24.0, "height": 3500000 },
+      "camera": {
+        "type": "fly",
+        "start": { "lon": 45.0, "lat": 25.0, "height": 18000000, "heading": 20, "pitch": -90, "roll": 0 },
+        "end":   { "lon": 42.5, "lat": 26.5, "height": 3500000, "heading": 35, "pitch": -65, "roll": 0 }
+      },
+      "overlays": {
+        "title": null,
+        "subtitle": null,
+        "labels": [
+          { "text": "Arabian Peninsula", "lon": 45.0, "lat": 23.5, "scale": 1.1 }
+        ],
+        "markers": [],
+        "route": null
+      },
+      "transition": "dissolve",
+      "voiceoverCue": "We descend toward the northwest of Saudi Arabia.",
+      "sfxCue": "air_move",
+      "musicCue": "build"
+    },
+    {
+      "id": "saudi-focus",
+      "name": "Saudi Arabia focus",
+      "durationSec": 5,
+      "location": { "name": "Saudi Arabia", "lon": 40.0, "lat": 26.0, "height": 1200000 },
+      "camera": {
+        "type": "fly",
+        "start": { "lon": 42.5, "lat": 26.5, "height": 3500000, "heading": 35, "pitch": -65, "roll": 0 },
+        "end":   { "lon": 39.2, "lat": 27.2, "height": 1200000, "heading": 20, "pitch": -55, "roll": 0 }
+      },
+      "overlays": {
+        "title": null,
+        "subtitle": "Saudi Arabia",
+        "labels": [
+          { "text": "Saudi Arabia", "lon": 44.0, "lat": 24.0, "scale": 1.0 }
+        ],
+        "markers": [
+          { "name": "AlUla", "lon": 37.953, "lat": 26.608, "style": "pin" }
+        ],
+        "route": null,
+        "highlight": { "type": "circle", "lon": 37.953, "lat": 26.608, "radiusM": 180000, "color": "#D4A574" }
+      },
+      "transition": "dissolve",
+      "voiceoverCue": "Here, in the Medina Province, lies AlUla.",
+      "sfxCue": "soft_pulse",
+      "musicCue": "build"
+    },
+    {
+      "id": "alula-descent",
+      "name": "Descent to AlUla",
+      "durationSec": 7,
+      "location": { "name": "AlUla", "lon": 37.953, "lat": 26.608, "height": 120000 },
+      "camera": {
+        "type": "fly",
+        "start": { "lon": 39.2, "lat": 27.2, "height": 1200000, "heading": 20, "pitch": -55, "roll": 0 },
+        "end":   { "lon": 37.98, "lat": 26.68, "height": 120000, "heading": 150, "pitch": -35, "roll": 0 }
+      },
+      "overlays": {
+        "title": null,
+        "subtitle": null,
+        "labels": [
+          { "text": "AlUla", "lon": 37.953, "lat": 26.608, "scale": 1.2 }
+        ],
+        "markers": [
+          { "name": "AlUla Old Town", "lon": 37.915, "lat": 26.625, "style": "dot" }
+        ],
+        "route": null
+      },
+      "transition": "dissolve",
+      "voiceoverCue": "A valley of sandstone cliffs, oasis, and ancient routes.",
+      "sfxCue": "wind_soft",
+      "musicCue": "main"
+    },
+    {
+      "id": "hegra-reveal",
+      "name": "Hegra reveal",
+      "durationSec": 7,
+      "location": { "name": "Hegra (Madain Salih)", "lon": 37.954, "lat": 26.791, "height": 25000 },
+      "camera": {
+        "type": "fly",
+        "start": { "lon": 37.98, "lat": 26.68, "height": 120000, "heading": 150, "pitch": -35, "roll": 0 },
+        "end":   { "lon": 37.965, "lat": 26.785, "height": 25000, "heading": 210, "pitch": -25, "roll": 0 }
+      },
+      "overlays": {
+        "title": null,
+        "subtitle": null,
+        "labels": [
+          { "text": "Hegra (Madain Salih)", "lon": 37.954, "lat": 26.791, "scale": 1.0 },
+          { "text": "UNESCO World Heritage Site", "lon": 37.954, "lat": 26.775, "scale": 0.75 }
+        ],
+        "markers": [
+          { "name": "Hegra", "lon": 37.954, "lat": 26.791, "style": "diamond" }
+        ],
+        "route": {
+          "type": "ancient-route",
+          "points": [
+            { "lon": 37.915, "lat": 26.625 },
+            { "lon": 37.935, "lat": 26.700 },
+            { "lon": 37.954, "lat": 26.791 }
+          ],
+          "color": "#E8C27A",
+          "width": 3
+        }
+      },
+      "transition": "dissolve",
+      "voiceoverCue": "North of the oasis stands Hegra, the Nabataean city carved in stone.",
+      "sfxCue": "reveal_hit",
+      "musicCue": "main"
+    },
+    {
+      "id": "closing",
+      "name": "Closing title",
+      "durationSec": 6,
+      "location": { "name": "AlUla", "lon": 37.953, "lat": 26.7, "height": 80000 },
+      "camera": {
+        "type": "orbit",
+        "start": { "lon": 37.965, "lat": 26.785, "height": 25000, "heading": 210, "pitch": -25, "roll": 0 },
+        "end":   { "lon": 37.92, "lat": 26.72, "height": 80000, "heading": 280, "pitch": -40, "roll": 0 }
+      },
+      "overlays": {
+        "title": "ALULA",
+        "subtitle": "Where history meets the landscape",
+        "labels": [],
+        "markers": [],
+        "route": null
+      },
+      "transition": "fade",
+      "voiceoverCue": "A place where geography holds memory.",
+      "sfxCue": "outro",
+      "musicCue": "outro"
+    }
+  ]
+}

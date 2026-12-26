@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinematic Map Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- CesiumJS (CDN). For offline/locked-down production, vendor these locally. -->
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Cesium.js"></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="panel">
+        <div class="brand">
+          <div class="brand-mark">CMS</div>
+          <div>
+            <div class="brand-name">Cinematic Map Studio</div>
+            <div class="brand-sub">3D documentary & Shorts production</div>
+          </div>
+        </div>
+
+        <section class="panel-section">
+          <h2>Project</h2>
+          <label>Topic / title
+            <input id="topicInput" type="text" value="AlUla: Crossroads of Civilizations" />
+          </label>
+          <div class="row">
+            <label>Mode
+              <select id="modeSelect">
+                <option value="cinematic-satellite-journey" selected>Cinematic Satellite Journey</option>
+                <option value="geopolitical-documentary">Geopolitical Documentary</option>
+                <option value="flight-shipping-routes">Flight & Shipping Routes</option>
+                <option value="terrain-documentary">Terrain Documentary</option>
+                <option value="historical-geography">Historical Geography</option>
+                <option value="city-reveal">City Reveal</option>
+              </select>
+            </label>
+            <label>Aspect
+              <select id="aspectSelect">
+                <option value="9:16" selected>9:16 Shorts</option>
+                <option value="16:9">16:9 Landscape</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Duration (s)
+              <input id="durationInput" type="number" min="10" max="180" value="36" />
+            </label>
+            <label>FPS
+              <select id="fpsSelect">
+                <option value="30" selected>30</option>
+                <option value="60">60</option>
+              </select>
+            </label>
+          </div>
+          <label>Locations / coordinates (one per line: name, lat, lon)
+            <textarea id="locationsInput" rows="4">AlUla, 26.608, 37.953
+Hegra, 26.791, 37.954</textarea>
+          </label>
+          <div class="row">
+            <button id="loadExampleBtn" class="btn secondary">Load example</button>
+            <button id="generateBtn" class="btn primary">Generate storyboard</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Storyboard</h2>
+          <div id="sceneList" class="scene-list"></div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Scene editor</h2>
+          <div id="sceneEditor" class="scene-editor muted">Select a scene to edit.</div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Render & export</h2>
+          <div class="row">
+            <button id="previewBtn" class="btn secondary">Preview</button>
+            <button id="stopBtn" class="btn secondary">Stop</button>
+          </div>
+          <div class="row">
+            <button id="recordBtn" class="btn primary">Record WebM</button>
+            <button id="qcBtn" class="btn secondary">Run QC</button>
+          </div>
+          <div class="small muted" id="renderNote">
+            For a final MP4 master, use: <code>npm run render:example</code> (Playwright + FFmpeg).
+          </div>
+          <div id="statusLog" class="status-log" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section small muted">
+          <div><strong>Data sources:</strong> ESRI World Imagery (default), OpenStreetMap labels optional, Cesium World Terrain when Ion token is set, Google Photorealistic 3D Tiles when Google key is set.</div>
+          <div style="margin-top:6px;">Never claim photorealistic/4K output unless the active source supports it. Google 3D Tiles require API key + attribution.</div>
+        </section>
+      </aside>
+
+      <main id="stage">
+        <div id="viewportFrame" class="aspect-9-16">
+          <div id="cesiumContainer"></div>
+          <!-- Overlay layer for titles/labels safe for export capture -->
+          <div id="overlayLayer">
+            <div id="safeFrame" class="safe-frame"></div>
+            <div id="titleCard" class="title-card hidden">
+              <div id="titleKicker" class="kicker"></div>
+              <div id="titleMain" class="title-main"></div>
+              <div id="titleSub" class="title-sub"></div>
+            </div>
+            <div id="lowerThird" class="lower-third hidden">
+              <div id="lowerThirdText"></div>
+            </div>
+            <div id="sceneBadge" class="scene-badge"></div>
+            <div id="attributionBadge" class="attribution-badge"></div>
+          </div>
+        </div>
+        <div id="transport">
+          <button id="playPauseBtn" class="btn icon" title="Play/Pause">▶</button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" />
+          <span id="timeLabel">00:00 / 00:36</span>
+          <span id="resolutionLabel" class="muted">1080×1920 · 30fps</span>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

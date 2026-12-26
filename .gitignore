@@ -1,0 +1,11 @@
+node_modules/
+dist/
+output/*.mp4
+output/*.webm
+output/*.png
+output/frames/
+.env
+.env.local
+playwright-report/
+test-results/
+.DS_Store

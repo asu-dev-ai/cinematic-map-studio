@@ -1,0 +1,25 @@
+{
+  "name": "cinematic-map-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cinematic 3D map documentary / Shorts production system built on CesiumJS.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "render:example": "node scripts/render-video.mjs --project projects/example-saudi.json --out output/example-saudi.mp4",
+    "render": "node scripts/render-video.mjs",
+    "check": "node scripts/preflight.mjs --project projects/example-saudi.json"
+  },
+  "dependencies": {
+    "cesium": "^1.139.1",
+    "gsap": "^3.14.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "playwright": "^1.66.1",
+    "vite": "^5.4.21",
+    "vite-plugin-cesium": "^1.2.23"
+  }
+}
