@@ -9,3 +9,6 @@ output/frames/
 playwright-report/
 test-results/
 .DS_Store
+
+# local secrets
+github api key.txt
