@@ -87,13 +87,26 @@ async function main() {
   // Inject project (ensures we render the exact file)
   await page.evaluate((p) => window.__CMS__.loadProject(p), project);
 
-  // Force viewport size (CSS frame)
+  // Force viewport size (CSS frame) and make it fill the page for stable viewport screenshots.
   await page.evaluate(({ w, h }) => {
+    document.body.style.margin = "0";
+    document.body.style.overflow = "hidden";
+    const app = document.getElementById("app");
+    if (app) { app.style.display = "block"; app.style.height = "100vh"; app.style.width = "100vw"; }
+    const panel = document.getElementById("panel");
+    if (panel) panel.style.display = "none";
+    const stage = document.getElementById("stage");
+    if (stage) { stage.style.padding = "0"; stage.style.margin = "0"; stage.style.width = w + "px"; stage.style.height = h + "px"; stage.style.alignItems = "flex-start"; stage.style.justifyContent = "flex-start"; }
+    const transport = document.getElementById("transport");
+    if (transport) transport.style.display = "none";
     const frame = document.getElementById("viewportFrame");
     frame.style.width = w + "px";
     frame.style.height = h + "px";
     frame.style.aspectRatio = "auto";
     frame.style.maxHeight = "none";
+    frame.style.position = "fixed";
+    frame.style.left = "0";
+    frame.style.top = "0";
   }, { w: W, h: H });
 
   // Give Cesium a moment to settle initial tiles
@@ -114,9 +127,9 @@ async function main() {
     }
     const name = `frame_${String(i).padStart(frameDigits, "0")}.png`;
     const framePath = path.join(framesDir, name);
-    // Screenshot the viewport frame element (includes DOM overlays)
-    const frameEl = await page.$("#viewportFrame");
-    await frameEl.screenshot({ path: framePath, type: "png" });
+    // Screenshot the full viewport (includes DOM overlays). Avoid elementHandle.screenshot()
+    // because Cesium's continuous rendering can prevent Playwright from considering the element "stable".
+    await page.screenshot({ path: framePath, type: "png", fullPage: false });
     if (i % 30 === 0 || i === totalFrames - 1) {
       console.log(`[render] frame ${i + 1}/${totalFrames}  t=${t.toFixed(2)}s`);
     }
